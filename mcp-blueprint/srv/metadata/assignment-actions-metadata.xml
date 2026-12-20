@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Handler: srv/handlers/assignment-actions.js -->
+<edmx:Edmx Version="1.0"
+  xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+  xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+  xmlns:sap="http://www.sap.com/Protocols/SAPData">
+
+  <edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="BLUEPRINT_ASSIGN_SRV" xml:lang="en"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+
+      <EntityType Name="Record" sap:label="Record" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="Id"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="Id"               Type="Edm.Guid"    Nullable="false"
+          sap:label="Record ID"           sap:creatable="false" sap:updatable="false"
+          sap:semantics="uuid"/>
+        <Property Name="IsActiveEntity"   Type="Edm.Boolean" Nullable="false"
+          sap:label="Is Active Entity"    sap:creatable="false" sap:updatable="false"/>
+        <Property Name="HasActiveEntity"  Type="Edm.Boolean"
+          sap:label="Has Active Entity"   sap:creatable="false" sap:updatable="false"/>
+        <Property Name="HasDraftEntity"   Type="Edm.Boolean"
+          sap:label="Has Draft Entity"    sap:creatable="false" sap:updatable="false"/>
+        <Property Name="Name"             Type="Edm.String"  MaxLength="100"
+          sap:label="Name"/>
+        <Property Name="Status"           Type="Edm.String"  MaxLength="2"
+          sap:label="Status"              sap:value-list="standard"/>
+        <Property Name="Owner"            Type="Edm.String"  MaxLength="12"
+          sap:label="Owner"/>
+        <Property Name="ChangedAt"        Type="Edm.DateTimeOffset" Precision="7"
+          sap:label="Changed On"          sap:creatable="false" sap:updatable="false"/>
+        <Property Name="ChangedBy"        Type="Edm.String"  MaxLength="12"
+          sap:label="Changed By"          sap:creatable="false" sap:updatable="false"/>
+      </EntityType>
+
+      <EntityContainer Name="BLUEPRINT_ASSIGN_SRV" m:IsDefaultEntityContainer="true">
+
+        <EntitySet Name="Records" EntityType="BLUEPRINT_ASSIGN_SRV.Record"
+          sap:creatable="false" sap:updatable="false" sap:deletable="false"
+          sap:addressable="true" sap:content-version="1"/>
+
+        <!-- ── Owner assignment pair ───────────────────────────────────────
+             Assign: sets Owner on the record identified by Id + IsActiveEntity.
+             Unassign: clears Owner (no extra parameter needed).
+             ─────────────────────────────────────────────────────────────── -->
+        <FunctionImport Name="AssignOwner"
+          ReturnType="BLUEPRINT_ASSIGN_SRV.Record"
+          m:HttpMethod="POST" sap:action-for="Records">
+          <Parameter Name="Id"             Type="Edm.Guid"    Nullable="false" Mode="In" sap:label="Record ID"/>
+          <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" Mode="In" sap:label="Is Active Entity"/>
+          <Parameter Name="Owner"          Type="Edm.String"  MaxLength="12"   Mode="In" sap:label="Owner"/>
+        </FunctionImport>
+
+        <FunctionImport Name="UnassignOwner"
+          ReturnType="BLUEPRINT_ASSIGN_SRV.Record"
+          m:HttpMethod="POST" sap:action-for="Records">
+          <Parameter Name="Id"             Type="Edm.Guid"    Nullable="false" Mode="In" sap:label="Record ID"/>
+          <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" Mode="In" sap:label="Is Active Entity"/>
+        </FunctionImport>
+
+        <!-- ── Tag assignment pair ─────────────────────────────────────────
+             Assign: attaches a tag value to the record.
+             Unassign: removes the current tag.
+             ─────────────────────────────────────────────────────────────── -->
+        <FunctionImport Name="AssignTag"
+          ReturnType="BLUEPRINT_ASSIGN_SRV.Record"
+          m:HttpMethod="POST" sap:action-for="Records">
+          <Parameter Name="Id"             Type="Edm.Guid"    Nullable="false" Mode="In" sap:label="Record ID"/>
+          <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" Mode="In" sap:label="Is Active Entity"/>
+          <Parameter Name="Tag"            Type="Edm.String"  MaxLength="20"   Mode="In" sap:label="Tag"
+            sap:value-list="standard"/>
+        </FunctionImport>
+
+        <FunctionImport Name="UnassignTag"
+          ReturnType="BLUEPRINT_ASSIGN_SRV.Record"
+          m:HttpMethod="POST" sap:action-for="Records">
+          <Parameter Name="Id"             Type="Edm.Guid"    Nullable="false" Mode="In" sap:label="Record ID"/>
+          <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" Mode="In" sap:label="Is Active Entity"/>
+        </FunctionImport>
+
+      </EntityContainer>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

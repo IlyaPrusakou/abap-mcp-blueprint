@@ -1,0 +1,35 @@
+{
+  "name": "cap-mcp-blueprint",
+  "version": "1.0.0",
+  "description": "Blueprint: minimal CAP-based MCP server with multi-backend SAP OData integration",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "cds-serve",
+    "dev":   "cds watch"
+  },
+  "dependencies": {
+    "@sap/cds": ">=8.7",
+    "@cap-js/mcp": ">=1.4",
+    "axios": "^1.7.2",
+    "dotenv": "^16",
+    "express": "^5"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": ">=8.7"
+  },
+  "overrides": {
+    "qs": ">=6.16.0"
+  },
+  "cds": {
+    "requires": {
+      "auth": { "kind": "dummy" }
+    },
+    "mcp": {
+      "per_action_tool": true,
+      "prefix": false
+    },
+    "server": {
+      "port": 4000
+    }
+  }
+}

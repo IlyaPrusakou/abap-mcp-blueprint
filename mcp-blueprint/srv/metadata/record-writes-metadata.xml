@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Handler: srv/handlers/record-writes.js -->
+<edmx:Edmx Version="1.0"
+  xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+  xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+  xmlns:sap="http://www.sap.com/Protocols/SAPData">
+
+  <edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="BLUEPRINT_WRITE_SRV" xml:lang="en"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+
+      <EntityType Name="Record" sap:label="Record" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="Id"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="Id"               Type="Edm.Guid"    Nullable="false"
+          sap:label="Record ID"           sap:creatable="false" sap:updatable="false"
+          sap:sortable="true"             sap:filterable="true"
+          sap:semantics="uuid"/>
+        <Property Name="IsActiveEntity"   Type="Edm.Boolean" Nullable="false"
+          sap:label="Is Active Entity"    sap:creatable="false" sap:updatable="false"
+          sap:sortable="false"            sap:filterable="true"/>
+        <Property Name="HasActiveEntity"  Type="Edm.Boolean"
+          sap:label="Has Active Entity"   sap:creatable="false" sap:updatable="false"
+          sap:sortable="false"            sap:filterable="false"/>
+        <Property Name="HasDraftEntity"   Type="Edm.Boolean"
+          sap:label="Has Draft Entity"    sap:creatable="false" sap:updatable="false"
+          sap:sortable="false"            sap:filterable="false"/>
+        <Property Name="Name"             Type="Edm.String"  MaxLength="100"
+          sap:label="Name"               sap:sortable="true" sap:filterable="true"/>
+        <Property Name="Status"           Type="Edm.String"  MaxLength="2"
+          sap:label="Status"             sap:sortable="true" sap:filterable="true"
+          sap:value-list="standard"/>
+        <Property Name="Category"         Type="Edm.String"  MaxLength="10"
+          sap:label="Category"           sap:sortable="true" sap:filterable="true"
+          sap:value-list="standard"/>
+        <Property Name="Owner"            Type="Edm.String"  MaxLength="12"
+          sap:label="Owner"              sap:sortable="true" sap:filterable="true"/>
+        <Property Name="CreatedAt"        Type="Edm.DateTimeOffset" Precision="7"
+          sap:label="Created On"         sap:creatable="false" sap:updatable="false"/>
+        <Property Name="ChangedAt"        Type="Edm.DateTimeOffset" Precision="7"
+          sap:label="Changed On"         sap:creatable="false" sap:updatable="false"/>
+
+        <NavigationProperty Name="SiblingEntity"
+          Relationship="BLUEPRINT_WRITE_SRV.Record_SiblingEntity"
+          FromRole="FromRole_Record_SiblingEntity"
+          ToRole="ToRole_Record_SiblingEntity"/>
+        <NavigationProperty Name="DraftAdministrativeData"
+          Relationship="BLUEPRINT_WRITE_SRV.Record_DraftAdministrativeData"
+          FromRole="FromRole_Record_DraftAdminData"
+          ToRole="ToRole_Record_DraftAdminData"/>
+      </EntityType>
+
+      <EntityType Name="DraftAdministrativeData" sap:label="Draft Administrative Data">
+        <Key>
+          <PropertyRef Name="DraftUUID"/>
+        </Key>
+        <Property Name="DraftUUID"            Type="Edm.Guid"   Nullable="false"
+          sap:label="Draft UUID"              sap:semantics="uuid"/>
+        <Property Name="CreationDateTime"     Type="Edm.DateTimeOffset" Precision="7"
+          sap:label="Draft Creation Date"/>
+        <Property Name="CreatedByUser"        Type="Edm.String" MaxLength="256"
+          sap:label="Draft Created By"/>
+        <Property Name="LastChangeDateTime"   Type="Edm.DateTimeOffset" Precision="7"
+          sap:label="Draft Last Changed"/>
+        <Property Name="LastChangedByUser"    Type="Edm.String" MaxLength="256"
+          sap:label="Draft Last Changed By"/>
+        <Property Name="InProcessByUser"      Type="Edm.String" MaxLength="256"
+          sap:label="In Process By"/>
+        <Property Name="DraftIsProcessed"     Type="Edm.Boolean"
+          sap:label="Draft Is Processed"/>
+      </EntityType>
+
+      <Association Name="Record_SiblingEntity">
+        <End Type="BLUEPRINT_WRITE_SRV.Record" Multiplicity="1" Role="FromRole_Record_SiblingEntity"/>
+        <End Type="BLUEPRINT_WRITE_SRV.Record" Multiplicity="1" Role="ToRole_Record_SiblingEntity"/>
+      </Association>
+
+      <Association Name="Record_DraftAdministrativeData">
+        <End Type="BLUEPRINT_WRITE_SRV.Record"                 Multiplicity="1" Role="FromRole_Record_DraftAdminData"/>
+        <End Type="BLUEPRINT_WRITE_SRV.DraftAdministrativeData" Multiplicity="1" Role="ToRole_Record_DraftAdminData"/>
+      </Association>
+
+      <EntityContainer Name="BLUEPRINT_WRITE_SRV" m:IsDefaultEntityContainer="true">
+
+        <EntitySet Name="Records" EntityType="BLUEPRINT_WRITE_SRV.Record"
+          sap:creatable="true"  sap:updatable="true"  sap:deletable="true"
+          sap:searchable="true" sap:addressable="true"
+          sap:content-version="1" sap:draft-enabled="true"/>
+
+        <EntitySet Name="DraftAdministrativeData"
+          EntityType="BLUEPRINT_WRITE_SRV.DraftAdministrativeData"
+          sap:creatable="false" sap:updatable="false" sap:deletable="false"
+          sap:addressable="true"/>
+
+        <AssociationSet Name="Record_SiblingEntity_Set"
+          Association="BLUEPRINT_WRITE_SRV.Record_SiblingEntity">
+          <End EntitySet="Records" Role="FromRole_Record_SiblingEntity"/>
+          <End EntitySet="Records" Role="ToRole_Record_SiblingEntity"/>
+        </AssociationSet>
+
+        <AssociationSet Name="Record_DraftAdministrativeData_Set"
+          Association="BLUEPRINT_WRITE_SRV.Record_DraftAdministrativeData">
+          <End EntitySet="Records"                Role="FromRole_Record_DraftAdminData"/>
+          <End EntitySet="DraftAdministrativeData" Role="ToRole_Record_DraftAdminData"/>
+        </AssociationSet>
+
+        <FunctionImport Name="CreateRecord"
+          ReturnType="BLUEPRINT_WRITE_SRV.Record"
+          m:HttpMethod="POST" sap:action-for="Records">
+          <Parameter Name="Name"     Type="Edm.String" MaxLength="100" Mode="In" sap:label="Name"/>
+          <Parameter Name="Category" Type="Edm.String" MaxLength="10"  Mode="In" sap:label="Category"/>
+        </FunctionImport>
+
+        <FunctionImport Name="SetStatus"
+          ReturnType="BLUEPRINT_WRITE_SRV.Record"
+          m:HttpMethod="POST" sap:action-for="Records">
+          <Parameter Name="Id"     Type="Edm.Guid"   Nullable="false" Mode="In" sap:label="Record ID"/>
+          <Parameter Name="Status" Type="Edm.String" MaxLength="2"    Mode="In" sap:label="Status"
+            sap:value-list="standard"/>
+        </FunctionImport>
+
+      </EntityContainer>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

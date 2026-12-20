@@ -1,0 +1,163 @@
+# MCP Conceptual Overview
+
+## 1 Agent
+
+<div align="center">
+
+![Agent layer: Claude, Copilot etc; CAP Agent; LangGraph App](./figures/fig-agent.png)
+
+*Figure 1. The agent layer: the clients that talk to the MCP server, such as an assistant like Claude or Copilot, a CAP agent or a LangGraph application.*
+
+</div>
+
+## 2 CAP MCP
+
+<div align="center">
+
+![CAP MCP: Describe, Query, Execute](./figures/fig-cap-mcp.png)
+
+*Figure 2. The CAP MCP layer exposes a service to the agent through three capabilities: describe the model, query data and execute actions.*
+
+</div>
+
+## 3 RAP Endpoint
+
+<div align="center">
+
+![RAP Endpoint: endpoint layer (Web API, UI OData) on top of source layer (database table, functional module, ABAP class, BOPF object)](./figures/fig-rap-endpoint.png)
+
+*Figure 3. A RAP endpoint: an endpoint layer (Web API and UI OData, versions V2 and V4) on top of a source layer (database table, function module, ABAP class or BOPF object).*
+
+</div>
+
+# Grouping RAP
+
+## 1. Group RAP under four MCPs
+
+<div align="center">
+
+![Four MCPs, each exposing one RAP service: MCP_1 with RAP_A, MCP_2 with RAP_B, MCP_3 with RAP_C, MCP_4 with RAP_D](./figures/fig-group-four.png)
+
+*Figure 4. Variant 1: every RAP service is exposed through its own MCP server.*
+
+</div>
+
+## 2. Group RAP under two MCPs
+
+<div align="center">
+
+![Two MCPs: MCP_1 groups RAP_A and RAP_B, MCP_2 groups RAP_C and RAP_D](./figures/fig-group-two.png)
+
+*Figure 5. Variant 2: the RAP services are grouped, two per MCP server.*
+
+</div>
+
+## 3. Group all RAP under one MCP
+
+<div align="center">
+
+![One MCP, MCP_1, grouping RAP_A, RAP_B, RAP_C and RAP_D](./figures/fig-group-one.png)
+
+*Figure 6. Variant 3: all RAP services are exposed through a single MCP server.*
+
+</div>
+
+# MCP Blueprint
+
+The `mcp-blueprint` folder holds a minimal CAP-based MCP server. It uses the `@cap-js/mcp` plugin to expose SAP OData V2 back-end services as MCP tools. To reuse it for another SAP API, replace the service paths, adjust the CDS tool definitions and rename the handlers.
+
+## 1. Project layout
+
+<div align="center">
+
+![Project layout of mcp-blueprint: package.json, .env.example, .gitignore, README.md and the srv folder with main-service.cds, main-service.js, credentials.js, lib/http.js, five handler files and metadata](./figures/fig-project-layout.png)
+
+*Figure 7. Layout of the mcp-blueprint project: the service definition and its implementation in srv, one handler file per pattern, shared HTTP and credential code, and OData metadata files that serve as reference only.*
+
+</div>
+
+## 2. Handler code
+
+### Step 1. Service and entity definition in CDS
+
+<div align="center">
+
+![CDS listing of the service BlueprintService with its doc comment, the annotations @mcp and @mcp.instructions and the entity Records, lines 1 to 26 of main-service.cds, with line numbers](./figures/fig-cds-service.png)
+
+*Figure 8. Service definition in CDS: the doc comment and the @mcp and @mcp.instructions annotations describe the service to the model, and the entity Records declares the shape of the data the tools return.*
+
+![CDS listing of the function listRecords with its doc comment, the annotations @title and @description and a doc comment on each parameter, lines 30 to 45 of main-service.cds, with line numbers](./figures/fig-cds-listrecords.png)
+
+*Figure 9. Tool definition in CDS: a function becomes an MCP tool. The model reads its doc comment, @title, @description and the comment on each parameter.*
+
+![CDS listing of the annotate statement that adds a doc comment to each element of Records, lines 195 to 206 of main-service.cds, with line numbers](./figures/fig-cds-annotate.png)
+
+*Figure 10. Doc comments for all elements of Records, added in one place with annotate ... with { ... }.*
+
+</div>
+
+### Step 2. Handler implementation in JavaScript
+
+<div align="center">
+
+![JavaScript listing of the listRecords handler, lines 1 to 21 of record-reads.js, with line numbers](./figures/fig-js-listrecords.png)
+
+*Figure 11. Handler of the listRecords tool: it builds the OData filter from the input, calls System A and returns the result as a JSON string.*
+
+</div>
+
+### Step 3. Handler registration in main-service.js
+
+<div align="center">
+
+![JavaScript listing of main-service.js: the BlueprintService class whose init method registers the record-reads handlers with this.on, other registrations omitted, with line numbers](./figures/fig-js-main-service.png)
+
+*Figure 12. Registration of the handlers: the init method binds each tool name to its handler function with this.on. The registrations of the other handler files are omitted.*
+
+</div>
+
+# Running MCP
+
+## 1. Start the server
+
+```powershell
+cd mcp-blueprint
+npm install
+npm run dev
+```
+
+The start-up log lists the served endpoints. For `BlueprintService` the MCP endpoint is `/mcp/blueprint` on `http://localhost:4000`.
+
+<div align="center">
+
+![Terminal output of npm start: cds-serve loads srv/main-service.cds, serves BlueprintService at /mcp/blueprint and listens on http://localhost:4000](./mcp-run.png)
+
+</div>
+
+## 2. Connect Copilot CLI
+
+In Copilot CLI add a new MCP server with type HTTP and the endpoint URL.
+
+<div align="center">
+
+![Copilot CLI Edit Server form for the server blueprint: type HTTP, URL http://localhost:4000/mcp/blueprint, no headers](./mcp-details.png)
+
+</div>
+
+## 3. Installed servers
+
+<div align="center">
+
+![Copilot CLI MCP screen listing the installed servers: blueprint (user scope) and the built-in GitHub MCP Server](./mcp-list.png)
+
+</div>
+
+## 4. Server details and tools
+
+<div align="center">
+
+![Copilot CLI details of the MCP server blueprint, listing its 16 tools with the descriptions taken from the CDS model](./mcp-details_2.png)
+
+</div>
+
+

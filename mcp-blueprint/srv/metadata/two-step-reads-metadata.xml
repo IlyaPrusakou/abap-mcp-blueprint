@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Handler: srv/handlers/two-step-reads.js -->
+<edmx:Edmx Version="1.0"
+  xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+  xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+  xmlns:sap="http://www.sap.com/Protocols/SAPData">
+
+  <edmx:DataServices m:DataServiceVersion="2.0">
+
+    <!-- System B -->
+    <Schema Namespace="BLUEPRINT_B_SRV" xml:lang="en"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+
+      <EntityType Name="TaggedItem" sap:label="Tagged Item" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="ItemId"/>
+        </Key>
+        <Property Name="ItemId"   Type="Edm.Guid"   Nullable="false"
+          sap:label="Item ID"     sap:creatable="false" sap:updatable="false"
+          sap:sortable="true"     sap:filterable="true"
+          sap:semantics="uuid"/>
+        <Property Name="RecordId" Type="Edm.Guid"   Nullable="false"
+          sap:label="Record ID"   sap:sortable="true" sap:filterable="true"
+          sap:semantics="uuid"/>
+        <Property Name="Tag"      Type="Edm.String" MaxLength="20"
+          sap:label="Tag"         sap:sortable="true" sap:filterable="true"
+          sap:value-list="standard"/>
+        <Property Name="TaggedAt" Type="Edm.DateTimeOffset" Precision="7"
+          sap:label="Tagged On"   sap:creatable="false" sap:updatable="false"
+          sap:sortable="true"     sap:filterable="true"/>
+        <Property Name="TaggedBy" Type="Edm.String" MaxLength="12"
+          sap:label="Tagged By"   sap:creatable="false" sap:updatable="false"
+          sap:sortable="true"     sap:filterable="true"/>
+      </EntityType>
+
+      <EntityContainer Name="BLUEPRINT_B_SRV" m:IsDefaultEntityContainer="true">
+
+        <EntitySet Name="TaggedItems" EntityType="BLUEPRINT_B_SRV.TaggedItem"
+          sap:creatable="false" sap:updatable="false" sap:deletable="false"
+          sap:searchable="false" sap:addressable="true"
+          sap:content-version="1"/>
+
+      </EntityContainer>
+
+    </Schema>
+
+    <!-- System A -->
+    <Schema Namespace="BLUEPRINT_SRV" xml:lang="en"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+
+      <EntityType Name="Record" sap:label="Record" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id"       Type="Edm.Guid"   Nullable="false"
+          sap:label="Record ID"   sap:creatable="false" sap:updatable="false"
+          sap:sortable="true"     sap:filterable="true"
+          sap:semantics="uuid"/>
+        <Property Name="Name"     Type="Edm.String" MaxLength="100"
+          sap:label="Name"        sap:sortable="true" sap:filterable="true"/>
+        <Property Name="Status"   Type="Edm.String" MaxLength="2"
+          sap:label="Status"      sap:sortable="true" sap:filterable="true"
+          sap:value-list="standard"/>
+        <Property Name="Category" Type="Edm.String" MaxLength="10"
+          sap:label="Category"    sap:sortable="true" sap:filterable="true"
+          sap:value-list="standard"/>
+        <Property Name="Owner"    Type="Edm.String" MaxLength="12"
+          sap:label="Owner"       sap:sortable="true" sap:filterable="true"/>
+
+        <NavigationProperty Name="to_Items"
+          Relationship="BLUEPRINT_SRV.Record_Items"
+          FromRole="FromRole_Record_Items"
+          ToRole="ToRole_Record_Items"
+          sap:filterable="false"/>
+      </EntityType>
+
+      <EntityType Name="Item" sap:label="Item" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="ItemId"/>
+        </Key>
+        <Property Name="ItemId"      Type="Edm.Guid"    Nullable="false"
+          sap:label="Item ID"        sap:creatable="false" sap:updatable="false"
+          sap:sortable="true"        sap:filterable="true"
+          sap:semantics="uuid"/>
+        <Property Name="RecordId"    Type="Edm.Guid"    Nullable="false"
+          sap:label="Record ID"      sap:sortable="true" sap:filterable="true"/>
+        <Property Name="Description" Type="Edm.String"  MaxLength="255"
+          sap:label="Description"    sap:sortable="false" sap:filterable="false"/>
+        <Property Name="Quantity"    Type="Edm.Decimal" Precision="13" Scale="3"
+          sap:label="Quantity"       sap:sortable="true" sap:filterable="true"/>
+        <Property Name="Unit"        Type="Edm.String"  MaxLength="3"
+          sap:label="Unit of Measure" sap:sortable="true" sap:filterable="true"
+          sap:value-list="standard"  sap:semantics="unit-of-measure"/>
+        <Property Name="ItemStatus"  Type="Edm.String"  MaxLength="2"
+          sap:label="Item Status"    sap:sortable="true" sap:filterable="true"
+          sap:value-list="standard"/>
+      </EntityType>
+
+      <Association Name="Record_Items">
+        <End Type="BLUEPRINT_SRV.Record" Multiplicity="1" Role="FromRole_Record_Items"/>
+        <End Type="BLUEPRINT_SRV.Item"   Multiplicity="*" Role="ToRole_Record_Items"/>
+        <ReferentialConstraint>
+          <Principal Role="FromRole_Record_Items">
+            <PropertyRef Name="Id"/>
+          </Principal>
+          <Dependent Role="ToRole_Record_Items">
+            <PropertyRef Name="RecordId"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <EntityContainer Name="BLUEPRINT_SRV" m:IsDefaultEntityContainer="false">
+
+        <EntitySet Name="Records" EntityType="BLUEPRINT_SRV.Record"
+          sap:creatable="false" sap:updatable="false" sap:deletable="false"
+          sap:addressable="true" sap:content-version="1"/>
+
+        <EntitySet Name="Items" EntityType="BLUEPRINT_SRV.Item"
+          sap:creatable="false" sap:updatable="false" sap:deletable="false"
+          sap:addressable="false" sap:content-version="1"/>
+
+        <AssociationSet Name="Record_Items_Set"
+          Association="BLUEPRINT_SRV.Record_Items"
+          sap:creatable="false" sap:updatable="false" sap:deletable="false">
+          <End EntitySet="Records" Role="FromRole_Record_Items"/>
+          <End EntitySet="Items"   Role="ToRole_Record_Items"/>
+        </AssociationSet>
+
+      </EntityContainer>
+
+    </Schema>
+
+  </edmx:DataServices>
+</edmx:Edmx>
