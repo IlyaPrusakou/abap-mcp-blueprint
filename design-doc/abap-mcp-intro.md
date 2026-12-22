@@ -10,6 +10,11 @@
 
 </div>
 
+During our experiments with different types of agents, we used different types of CLIs. For example, we tried to use claude, copilot CLIs, claude extension in VS code.
+We know that the CAP official documentation gives us a pai-native approach to build agents. Apart of that we built LandGraph applications, where we wrapped the invocation of our MPC tools into Python functions. Each of these functions were marked with tool annotation and fed to LLM.
+
+
+
 ## 2 CAP MCP
 
 <div align="center">
@@ -19,6 +24,13 @@
 *Figure 2. The CAP MCP layer exposes a service to the agent through three capabilities: describe the model, query data and execute actions.*
 
 </div>
+
+The central point in our custom MCP is small CAP application annotated with MCP annotation. This annotation will generate three end points: descrive, query and execute. 
+The first one describes information about MCP itself. 
+Second one gives us possibility to execute CQL Queries to exposed Entities. 
+The third one, which is the most interesting for us, will expose actions defined inside service CDS schema as MCP tools.
+The CAP Application is needed to make our raw ABAP API as Active MCP and visible to the agent.
+
 
 ## 3 RAP Endpoint
 
@@ -30,7 +42,18 @@
 
 </div>
 
+
+Abap part contain two main layers. The first one is endpoints layer. Basically it is exposed web API or ODATA Data Services. The second player is our data sources. they can be database tables, abap classes, functional modules, classes and functional modules and BOPF objects wrapped in RAP services.
+
+
+
+
+
 # Grouping RAP
+
+Separate chapter is dedicated to the question how to group rap services together with cap services. Below you can see different approaches which I test basically they very from one to one concept to building mega cap application gathering all rap services. Including intermediate variant when we have some number of cap services which is grouping some number of RAP services.
+My personal preference is gathering multiple RAP services under one or couple umbrella cap services. I preserve only logical division of RAP services inside big CAP service.
+
 
 ## 1. Group RAP under four MCPs
 
@@ -41,6 +64,9 @@
 *Figure 4. Variant 1: every RAP service is exposed through its own MCP server.*
 
 </div>
+
+When we are using one to one binding between CAP and RAB services we can run into the problem that we have to maintain huge amount applications running locally or deployed to cloud platform.
+
 
 ## 2. Group RAP under two MCPs
 
@@ -61,6 +87,10 @@
 *Figure 6. Variant 3: all RAP services are exposed through a single MCP server.*
 
 </div>
+
+second and third approach suppose grouping multiple LAB services under umbrella CAB service. The division of LAP services inside CAP application is made via puting each abap service into separate file - logically. 
+
+
 
 # MCP Blueprint
 
