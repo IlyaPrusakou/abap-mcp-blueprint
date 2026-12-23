@@ -1,5 +1,8 @@
 # MCP Conceptual Overview
 
+In this article I am going to describe how we built MCP servers on our ABAP projects. So far at the end of 2026 RAP Web API is just classic Web API.
+They lack MCP specific annotations which can make them enabled MCP. At the same time CAP framework introduces so called AI native features. Among the features you can find MCP protocol. So the idea is just to wrap our RAP services into CAP MCP middleware.
+
 ## 1 Agent
 
 <div align="center">
@@ -255,3 +258,8 @@ In Copilot CLI add a new MCP server with type HTTP and the endpoint URL.
 ![Copilot CLI details of the MCP server blueprint, listing its 16 tools with the descriptions taken from the CDS model](./mcp-details_2.png)
 
 </div>
+
+# Conclusion
+
+So in such a way you can build MCP servers for your product for example we had 8 Odata applications which we enabled as MCP servers and add as MCP servers to Claude CLI. As a result we could execute all operations via Claude code, write skills how to execute these operations and in which sequence, and even create multi step autonomous processes to test agenting use cases.
+For sure it is not limited only your existing odata services you may generate custom RAP services exposing whatever you want.
