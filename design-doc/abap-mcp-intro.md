@@ -1,3 +1,5 @@
+# ABAP MCP Server
+
 # MCP Conceptual Overview
 
 In this article I am going to describe how I built MCP servers on my ABAP projects. So far, at the end of 2026, RAP Web APIs are still just classic Web APIs. They lack MCP-specific annotations to make them MCP-enabled. At the same time, CAP introduces so-called AI-native features, including the MCP protocol. So the idea is just to wrap our RAP services into CAP MCP middleware.
