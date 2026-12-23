@@ -1,11 +1,11 @@
 # ABAP MCP Server
 
-# MCP Conceptual Overview
+## MCP Conceptual Overview
 
 In this article I am going to describe how I built MCP servers on my ABAP projects. So far, at the end of 2026, RAP Web APIs are still just classic Web APIs. They lack MCP-specific annotations to make them MCP-enabled. At the same time, CAP introduces so-called AI-native features, including the MCP protocol. So the idea is just to wrap our RAP services into CAP MCP middleware.
 So let me show how to enable your ABAP code as MCP tools.
 
-## 1 Agent
+### 1 Agent
 
 <div align="center">
 
@@ -18,7 +18,7 @@ So let me show how to enable your ABAP code as MCP tools.
 During my experiments, I have built different types of agents. For example, I tried to use Claude/Copilot CLIs, the Claude extension in VS Code  etc as agent brain.
 Apart from that, I built couple simple LangGraph applications, where I wrapped the invocation of CAP MCP tools into Python functions. Each of these functions was marked with a tool annotation and fed to the LLM.
 
-## 2 CAP MCP
+### 2 CAP MCP
 
 <div align="center">
 
@@ -32,7 +32,7 @@ The central point in our custom MCP is a small CAP application annotated with an
 The first one describes information about MCP itself. The second one gives us the possibility to execute CQL queries on exposed entities. The third one, which is the most interesting for us, exposes actions defined inside the service's CDS schema as MCP tools.
 The CAP application is needed to make our raw ABAP API an active MCP and visible to the agent.
 
-## 3 RAP Endpoint
+### 3 RAP Endpoint
 
 <div align="center">
 
@@ -45,12 +45,12 @@ The CAP application is needed to make our raw ABAP API an active MCP and visible
 The ABAP part contains two main layers. The first one is the endpoint layer - basically exposed Web APIs or OData services.
 The second layer is our data sources. They can be database tables, ABAP classes, function modules, and BOPF objects wrapped in RAP services. Basically you can reuse all your old OData, SOAP services even without RAP. The only precondition is that they must be available outside the system via http, etc. In this article we mainly concentrate on CAP layer because it is the most intrinsic part.
 
-# Grouping RAP
+## Grouping RAP
 
 A separate chapter is dedicated to how to group RAP services together with CAP services.
 Below you can see different approaches that I tested. Basically they vary from a one to one concept to building a mega CAP application gathering all RAP services, including an intermediate variant with several CAP services grouping some number of RAP services. My personal preference is gathering multiple RAP services under one or a couple of umbrella CAP services and preserve only logical division of RAP services inside a big CAP service.
 
-## 1. Group RAP under four MCPs
+### 1. Group RAP under four MCPs
 
 <div align="center">
 
@@ -62,7 +62,7 @@ Below you can see different approaches that I tested. Basically they vary from a
 
 When we are using one to one binding between CAP and RAP services, we can run into the problem that we have to maintain a huge number of applications running locally or deployed to a cloud platform.
 
-## 2. Group RAP under two MCPs
+### 2. Group RAP under two MCPs
 
 <div align="center">
 
@@ -72,7 +72,7 @@ When we are using one to one binding between CAP and RAP services, we can run in
 
 </div>
 
-## 3. Group all RAP under one MCP
+### 3. Group all RAP under one MCP
 
 <div align="center">
 
@@ -84,13 +84,13 @@ When we are using one to one binding between CAP and RAP services, we can run in
 
 The second and third approaches assume grouping multiple RAP services under an umbrella CAP service. The division of RAP services inside the CAP application is done by putting each ABAP service in a separate file.
 
-# MCP Blueprint
+## MCP Blueprint
 
 You can see the blueprint of the MCP server in this repository <https://github.com/IlyaPrusakou/abap-mcp-blueprint>.
 
 The repository contains two folders: design-doc and mcp-blueprint. The design-doc folder contains the source of the current article and additional materials. The mcp-blueprint folder has MCP template code.
 
-## 1. Project layout
+### 1. Project layout
 
 <div align="center">
 
@@ -110,12 +110,12 @@ Logical devision of RAP services under CAP MCP:
 * mcp-blueprint/srv/handlers/record-writes.js
 * mcp-blueprint/srv/handlers/two-step-reads.js
 
-## 2. Handler code
+### 2. Handler code
 
 Let me break down the anatomy our MCP CAP service implementation.
 All documentation about CAP MCP is located <https://cap.cloud.sap/docs/guides/ai/#cap-level-mcp-services>.
 
-### Step 1. Service and entity definition in CDS
+#### Step 1. Service and entity definition in CDS
 
 <div align="center">
 
@@ -162,7 +162,7 @@ The main MCP specific parts are:
 
 This part of the code is a continuation of the entity definition and enriches it with metadata descriptions for each field.
 
-### Step 2. Handler implementation in JavaScript
+#### Step 2. Handler implementation in JavaScript
 
 <div align="center">
 
@@ -184,7 +184,7 @@ Main milestones of implementation:
 The JavaScript implementation is in a separate handler file, which we use to divide our RAP services logically.
 Look at mcp-blueprint/srv/handlers/record-reads.js.
 
-### Step 3. Handler registration in main-service.js
+#### Step 3. Handler registration in main-service.js
 
 <div align="center">
 
@@ -200,11 +200,11 @@ In the service implementation file:
 * Import the tool handler implementation - row 3
 * Register the tool handler implementation under the action name - row 12
 
-# Running MCP
+## Running MCP
 
 In this chapter, I show you how to run the MCP service. We are going to start it up locally, and finally we will add it as an MCP server to the Copilot CLI.
 
-## 1. Start the server
+### 1. Start the server
 
 Let's go into service folder, install dependencies and run it locally.
 
@@ -222,7 +222,7 @@ npm run dev
 
 In the screenshot above, the console output of the startup process is shown. From this output, we can determine the exact URL for our MCP server. The first part is the server listening on http://localhost:4000, but that is just the server itself. We also need the endpoint for our MCP server. You can take the endpoint name and path from just above - /mcp/blueprint.
 
-## 2. Connect Copilot CLI
+### 2. Connect Copilot CLI
 
 In Copilot CLI, add a new MCP server with type HTTP and the endpoint URL.
 
@@ -232,7 +232,7 @@ In Copilot CLI, add a new MCP server with type HTTP and the endpoint URL.
 
 </div>
 
-## 3. Installed servers
+### 3. Installed servers
 
 <div align="center">
 
@@ -240,7 +240,7 @@ In Copilot CLI, add a new MCP server with type HTTP and the endpoint URL.
 
 </div>
 
-## 4. Server details and tools
+### 4. Server details and tools
 
 <div align="center">
 
@@ -248,7 +248,7 @@ In Copilot CLI, add a new MCP server with type HTTP and the endpoint URL.
 
 </div>
 
-# Conclusion
+## Conclusion
 
 So in such a way you can build MCP servers for your product for example we had 8 Odata applications which we enabled as MCP servers and add as MCP servers to Claude CLI. As a result we could execute all operations via Claude code, write skills how to execute these operations and in which sequence, and even create multi step autonomous processes to test agenting use cases.
 For sure it is not limited only your existing odata services you may generate custom RAP services exposing whatever you want.
