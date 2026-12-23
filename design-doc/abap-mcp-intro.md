@@ -1,5 +1,11 @@
 # ABAP MCP Server
 
+## Abstract
+
+Existing SAP ABAP RESTful Application Programming Model (RAP) Web APIs and legacy HTTP-accessible services (e.g., OData and SOAP endpoints) lack native Model Context Protocol (MCP) annotations required for direct consumption by large language model (LLM) agents. This paper presents a middleware architecture that wraps ABAP/RAP services in a SAP Cloud Application Programming Model (CAP) application annotated for MCP. The article evaluates three deployment and grouping topologies: one to one MCP binding, intermediate grouping, and single process umbrella CAP services backed by logically devided JavaScript handlers, and provide a reference implementation (`mcp-blueprint`).
+
+**KEYWORDS:** *Model Context Protocol (MCP), SAP ABAP, RAP Services, CAP Middleware, Umbrella CAP Application, Handler Partitioning, CDS Annotations, Describe Endpoint, Query Endpoint, Execute Endpoint, OData Integration.*
+
 ## MCP Conceptual Overview
 
 In this article I am going to describe how I built MCP servers on my ABAP projects. So far, at the end of 2026, RAP Web APIs are still just classic Web APIs. They lack MCP-specific annotations to make them MCP-enabled. At the same time, CAP introduces so-called AI-native features, including the MCP protocol. So the idea is just to wrap our RAP services into CAP MCP middleware.
