@@ -1,5 +1,14 @@
 # ABAP MCP Server
 
+<div align="center">
+
+# **EXPOSING SAP ABAP RAP SERVICES AS MCP SERVERS VIA CAP MIDDLEWARE**
+
+***Ilya Prusakou***  
+***ABAP Developer & Researcher***
+
+</div>
+
 ## Abstract
 
 Existing SAP ABAP RESTful Application Programming Model (RAP) Web APIs and legacy HTTP-accessible services (e.g., OData and SOAP endpoints) lack native Model Context Protocol (MCP) annotations required for direct consumption by large language model (LLM) agents. This paper presents a middleware architecture that wraps ABAP/RAP services in a SAP Cloud Application Programming Model (CAP) application annotated for MCP. The article evaluates three deployment and grouping topologies: one to one MCP binding, intermediate grouping, and single process umbrella CAP services backed by logically devided JavaScript handlers, and provide a reference implementation (`mcp-blueprint`).
