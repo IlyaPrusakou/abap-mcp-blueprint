@@ -1,0 +1,8 @@
+EntityId;ParentKey;Label;Value
+0b8f2c1a-3d4e-4f60-8a71-1c2d3e4f5a01;a86afeef-6a25-428c-b603-7ba567331842;CostCenter;CC-4100
+0b8f2c1a-3d4e-4f60-8a71-1c2d3e4f5a02;a86afeef-6a25-428c-b603-7ba567331842;Vendor;Contoso Hardware
+0b8f2c1a-3d4e-4f60-8a71-1c2d3e4f5a03;5c246a69-59fd-4cd7-9e75-ddddd6422e0f;Priority;High
+0b8f2c1a-3d4e-4f60-8a71-1c2d3e4f5a04;6570d6cf-6135-4a45-a94f-85d5aec40053;Auditor;External
+0b8f2c1a-3d4e-4f60-8a71-1c2d3e4f5a05;ea936eca-0345-46a8-9a39-9d3b113b178c;MaintenanceWindow;Sunday 02:00-04:00
+0b8f2c1a-3d4e-4f60-8a71-1c2d3e4f5a06;18613d44-1f87-49ca-839c-c255f4ce4cef;Sponsor;Sales
+0b8f2c1a-3d4e-4f60-8a71-1c2d3e4f5a07;d83e8142-c08d-4c88-9771-655aba1d117e;RetentionYears;7

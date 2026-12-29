@@ -1,5 +1,6 @@
 'use strict'
 const { systemAHttp, systemBHttp, esc, json, sapErr } = require('../lib/http')
+const { guid } = require('../lib/guid')
 
 async function listRecords({ data: { status, category, top, search } }) {
   const http = systemAHttp()
@@ -16,13 +17,13 @@ async function listRecords({ data: { status, category, top, search } }) {
   if (filters.length) params['$filter'] = filters.join(' and ')
   if (search)         params['$search'] = search
 
-  const res = await http.get('/Records', { params }).catch(sapErr)
-  return json(res.data?.d?.results ?? res.data, http.lastRequestUrl)
+  const res = await http.get('/BLUEPRINT_RECORDS_SRV/Records', { params }).catch(sapErr)
+  return json(res.data?.value ?? res.data, http.lastRequestUrl)
 }
 
 async function getRecord({ data: { id } }) {
   const http = systemAHttp()
-  const res = await http.get(`/Records('${esc(id)}')`, {
+  const res = await http.get(`/BLUEPRINT_RECORDS_SRV/Records(${guid(id)})`, {
     params: { '$select': 'Id,Name,Status,Category,Description,CreatedAt,CreatedBy,ChangedAt,ChangedBy' }
   }).catch(sapErr)
   return json(res.data?.d ?? res.data, http.lastRequestUrl)
@@ -30,15 +31,15 @@ async function getRecord({ data: { id } }) {
 
 async function listItems({ data: { recordId } }) {
   const http = systemAHttp()
-  const res = await http.get(`/Records('${esc(recordId)}')/to_Items`, {
+  const res = await http.get(`/BLUEPRINT_RECORDS_SRV/Records(${guid(recordId)})/to_Items`, {
     params: {
       '$skip': 0,
       '$top':  250,
       '$select': 'ItemId,RecordId,Description,Quantity,Unit',
-      '$inlinecount': 'allpages'
+      '$count': true
     }
   }).catch(sapErr)
-  return json(res.data?.d?.results ?? res.data, http.lastRequestUrl)
+  return json(res.data?.value ?? res.data, http.lastRequestUrl)
 }
 
 async function listRelatedEntities({ data: { key } }) {
@@ -47,12 +48,12 @@ async function listRelatedEntities({ data: { key } }) {
   const http = systemBHttp()
   const res = await http.get('/RelatedEntities', {
     params: {
-      '$filter': `ParentKey eq '${esc(key)}'`,
+      '$filter': `ParentKey eq ${guid(key)}`,
       '$select': 'EntityId,ParentKey,Label,Value',
       '$top': 500
     }
   }).catch(sapErr)
-  return json(res.data?.d?.results ?? res.data, http.lastRequestUrl)
+  return json(res.data?.value ?? res.data, http.lastRequestUrl)
 }
 
 module.exports = { listRecords, getRecord, listItems, listRelatedEntities }

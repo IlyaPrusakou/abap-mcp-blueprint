@@ -1,0 +1,7 @@
+Id;Name;Status;Category;Owner;Description;CreatedAt;CreatedBy;ChangedAt;ChangedBy
+a86afeef-6a25-428c-b603-7ba567331842;Server Migration Phase 1;O;PRJ;JDOE;Migrate application servers to the new data center;2025-01-10T09:00:00Z;ADMIN;2025-02-01T14:30:00Z;JDOE
+5c246a69-59fd-4cd7-9e75-ddddd6422e0f;Password Reset Portal;D;INC;ASMITH;Self-service password reset for employees;2025-01-15T10:15:00Z;ADMIN;2025-02-05T08:45:00Z;ASMITH
+6570d6cf-6135-4a45-a94f-85d5aec40053;Quarterly Compliance Audit;C;AUD;MLEE;Review Q4 compliance findings and close actions;2024-11-01T09:00:00Z;ADMIN;2025-01-20T16:00:00Z;MLEE
+ea936eca-0345-46a8-9a39-9d3b113b178c;Network Firewall Upgrade;O;INC;JDOE;Upgrade perimeter firewall firmware across sites;2025-02-10T11:00:00Z;ADMIN;2025-02-10T11:00:00Z;ADMIN
+18613d44-1f87-49ca-839c-c255f4ce4cef;Customer Portal Redesign;D;PRJ;ASMITH;Redesign the self-service customer portal UI;2025-01-25T13:00:00Z;ADMIN;2025-02-12T09:30:00Z;ASMITH
+d83e8142-c08d-4c88-9771-655aba1d117e;Legacy Data Archival;C;PRJ;MLEE;Archive legacy records older than 7 years;2024-09-05T09:00:00Z;ADMIN;2024-12-15T10:00:00Z;MLEE

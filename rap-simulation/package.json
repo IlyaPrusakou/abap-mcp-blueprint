@@ -1,0 +1,37 @@
+{
+  "name": "rap-simulation",
+  "version": "1.0.0",
+  "description": "In-memory SQLite CAP app that simulates a RAP/Fiori backend with five metadata-driven OData V4 services",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds watch",
+    "watch": "cds watch"
+  },
+  "dependencies": {
+    "@cap-js/sqlite": "^3",
+    "@sap/cds": ">=8.7",
+    "express": "^5"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": ">=8.7"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "dummy"
+      },
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db/data.db"
+        }
+      }
+    },
+    "server": {
+      "port": 4005
+    }
+  }
+}

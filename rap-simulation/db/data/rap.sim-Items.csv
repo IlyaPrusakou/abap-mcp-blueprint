@@ -1,0 +1,13 @@
+ItemId;RecordId;Description;Quantity;Unit;ItemStatus
+60cb7b87-e2a0-4282-9866-b5547eb5b4f6;a86afeef-6a25-428c-b603-7ba567331842;Provision new rack servers;4.000;EA;O
+990c3632-2ff2-4666-8ca2-a9490611b9a7;a86afeef-6a25-428c-b603-7ba567331842;Decommission old hardware;2.000;EA;B
+7ea14a3a-05f9-40f5-8d81-9fa9c144bc7b;5c246a69-59fd-4cd7-9e75-ddddd6422e0f;Design reset workflow;1.000;EA;O
+6a47f0c3-a1f4-4566-9db8-e0d23aee2d03;5c246a69-59fd-4cd7-9e75-ddddd6422e0f;Integrate with identity provider;1.000;EA;O
+0b15e363-f487-45d3-b93f-63b375549fa3;6570d6cf-6135-4a45-a94f-85d5aec40053;Collect evidence for control 4.2;1.000;EA;C
+e13c3f65-b2a8-46a2-a58f-0cf36c20a351;6570d6cf-6135-4a45-a94f-85d5aec40053;Sign-off report;1.000;EA;C
+1cfe4ed6-9caa-4330-be1f-c7620d74a472;ea936eca-0345-46a8-9a39-9d3b113b178c;Schedule maintenance window;1.000;H;O
+2155f0e2-760d-40be-afb0-699753fde964;ea936eca-0345-46a8-9a39-9d3b113b178c;Apply firmware patch;8.000;H;O
+b2022471-e8b3-4045-af63-2268a84889d3;18613d44-1f87-49ca-839c-c255f4ce4cef;Create wireframes;1.000;EA;O
+b7043844-af52-4dca-9ed6-78deb0cb05c6;18613d44-1f87-49ca-839c-c255f4ce4cef;Usability testing round 1;1.000;EA;B
+1efa3248-a5cd-4828-b81a-2fbadf400206;d83e8142-c08d-4c88-9771-655aba1d117e;Export legacy tables;500.000;KG;C
+09d1bb74-a84a-4b44-84ca-4a5a21fd09c1;d83e8142-c08d-4c88-9771-655aba1d117e;Verify archive integrity;1.000;EA;C

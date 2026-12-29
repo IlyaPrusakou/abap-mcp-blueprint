@@ -2,9 +2,12 @@
 const axios = require('axios')
 const { loadCredentials } = require('../credentials')
 
-// Replace with your actual /sap/opu/odata/... paths.
-const SYSTEM_A_SRV = '/sap/opu/odata/sap/YOUR_SERVICE_SRV'
-const SYSTEM_B_SRV = '/sap/opu/odata/sap/YOUR_OTHER_SERVICE_SRV'
+// OData V4 paths of the local rap-simulation. System A services share one root,
+// so each handler adds the service name itself.
+const SYSTEM_A_SRV        = '/odata/v4'
+const SYSTEM_A_WRITE_SRV  = '/odata/v4/BLUEPRINT_WRITE_SRV'
+const SYSTEM_A_ASSIGN_SRV = '/odata/v4/BLUEPRINT_ASSIGN_SRV'
+const SYSTEM_B_SRV        = '/odata/v4/BLUEPRINT_B_SRV'
 
 function makeHttpClient(srvPath) {
   const creds = loadCredentials()
@@ -28,11 +31,16 @@ function makeHttpClient(srvPath) {
     config.auth = { username: creds.user, password: creds.pass }
   }
 
+  config.paramsSerializer = params =>
+    Object.entries(params)
+      .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+      .join('&')
+
   const instance = axios.create(config)
 
   instance.interceptors.request.use(cfg => {
     if (cfg.method === 'get') cfg.params = { ...cfg.params, '$format': 'json' }
-    const qs = cfg.params ? '?' + new URLSearchParams(cfg.params).toString() : ''
+    const qs = cfg.params ? '?' + config.paramsSerializer(cfg.params) : ''
     instance.lastRequestUrl = decodeURIComponent(
       `${(cfg.method || 'GET').toUpperCase()} ${cfg.baseURL}${cfg.url}${qs}`
     )
@@ -64,7 +72,9 @@ function sapErr(e) {
   throw new Error(JSON.stringify(e.response?.data ?? e.message))
 }
 
-const systemAHttp = () => makeHttpClient(SYSTEM_A_SRV)
-const systemBHttp = () => makeHttpClient(SYSTEM_B_SRV)
+const systemAHttp       = () => makeHttpClient(SYSTEM_A_SRV)
+const systemAWriteHttp  = () => makeHttpClient(SYSTEM_A_WRITE_SRV)
+const systemAAssignHttp = () => makeHttpClient(SYSTEM_A_ASSIGN_SRV)
+const systemBHttp       = () => makeHttpClient(SYSTEM_B_SRV)
 
-module.exports = { systemAHttp, systemBHttp, csrfToken, esc, json, sapErr }
+module.exports = { systemAHttp, systemAWriteHttp, systemAAssignHttp, systemBHttp, csrfToken, esc, json, sapErr }

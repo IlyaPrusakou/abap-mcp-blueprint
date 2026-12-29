@@ -34,7 +34,7 @@ service BlueprintService {
   @title: 'List Records'
   @description: 'Searches records in System A with optional filters. Returns up to `top` entries (default 50).'
   function listRecords(
-    /** Status code to filter by, e.g. ' ' (open) or 'D' (in progress). Omit for all statuses. */
+    /** Status code to filter by, e.g. 'O' (open) or 'D' (in progress). Omit for all statuses. */
     status   : String(2),
     /** Category code to filter by. Omit for all categories. */
     category : String(10),
@@ -112,7 +112,7 @@ service BlueprintService {
   ) returns String;
 
   /**
-   * Result shape: { records, items }. Only records that are open (' ') or in progress ('D')
+   * Result shape: { records, items }. Only records that are open ('O') or in progress ('D')
    * are considered, and only their open items are returned.
    */
   @title: 'Get Items by Owner'
@@ -195,7 +195,7 @@ service BlueprintService {
 annotate BlueprintService.Records with {
   Id          /** Unique ID of the record (GUID). */;
   Name        /** Short name of the record. */;
-  Status      /** Status code, e.g. ' ' = open, 'D' = in progress, 'C' = closed. */;
+  Status      /** Status code, e.g. 'O' = open, 'D' = in progress, 'C' = closed. */;
   Category    /** Category code of the record. */;
   Owner       /** ID of the person the record is assigned to. Set with assignOwner. */;
   Description /** Free-text description of the record. */;

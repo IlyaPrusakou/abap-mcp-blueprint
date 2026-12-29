@@ -1,13 +1,14 @@
 'use strict'
-const { systemAHttp, csrfToken, esc, json, sapErr } = require('../lib/http')
+const { systemAWriteHttp, csrfToken, json, sapErr } = require('../lib/http')
+const { guid } = require('../lib/guid')
 
 async function createRecord({ data }) {
-  const http  = systemAHttp()
+  const http  = systemAWriteHttp()
   const token = await csrfToken(http)
 
-  const res = await http.post('/Records', {
-    Name:     data.name,
-    Category: data.category
+  const res = await http.post('/createRecord', {
+    name:     data.name,
+    category: data.category
   }, {
     headers: {
       'x-csrf-token': token,
@@ -19,15 +20,13 @@ async function createRecord({ data }) {
 }
 
 async function updateRecordStatus({ data }) {
-  const http  = systemAHttp()
+  const http  = systemAWriteHttp()
   const token = await csrfToken(http)
 
-  // Function import called as a POST with query-string parameters.
-  const res = await http.post('/SetStatus', null, {
-    params: {
-      Id:     `'${esc(data.id)}'`,
-      Status: `'${esc(data.status)}'`
-    },
+  const res = await http.post('/setStatus', {
+    id:     guid(data.id),
+    status: data.status
+  }, {
     headers: { 'x-csrf-token': token }
   }).catch(sapErr)
 
